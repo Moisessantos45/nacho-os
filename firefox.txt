@@ -1,0 +1,48 @@
+Puedes instalar Firefox 143 en tu Ubuntu 32‑bits descargando el paquete “Linux 32‑bit (i686)” de Mozilla y poniéndolo manualmente en tu sistema, ya que muchas distros ya no lo empaquetan bien en sus repos.
+
+1. Descargar Firefox 143 para Linux 32‑bit
+Abre el navegador y ve a la página de versiones anteriores de Mozilla:
+
+https://ftp.mozilla.org/pub/firefox/releases/143.0/linux-i686/
+
+Elige la versión con tu idioma, por ejemplo:
+
+firefox-143.0es-ES.linux-i686.tar.bz2
+(o la que diga es-ES o es-MX si existe).
+
+Descárgala y guarda el archivo en tu carpeta Descargas (~/Downloads).
+
+2. Instalarlo manualmente
+En una terminal:
+
+bash
+cd
+mkdir -p /opt/firefox143
+sudo tar xjf ~/Downloads/firefox-143.0*.tar.bz2 -C /opt/firefox143 --strip-components=1
+(Ojo: ajusta el nombre del archivo si tiene otra extensión o nombre exacto.)
+
+3. Crear acceso directo
+Crea un script de lanzador:
+
+bash
+nano ~/bin/firefox143
+Pega:
+
+bash
+#!/bin/bash
+exec /opt/firefox143/firefox/firefox "$@"
+Guarda (Ctrl+O, Enter, Ctrl+X) y hazlo ejecutable:
+
+bash
+chmod +x ~/bin/firefox143
+(Opcional) Añadir ruta a PATH si no existe:
+
+bash
+mkdir -p ~/bin
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+Desde ahora puedes ejecutar Firefox 143 con:
+
+bash
+firefox143
+O puedes crear un .desktop en el menú del escritorio si quieres ícono en el lanzador.
